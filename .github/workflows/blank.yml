@@ -1,4 +1,4 @@
-name: Build Miyar 1.1.7 Complete Signed APK
+name: Build Miyar 1.1.8 Signed APK
 
 'on':
   workflow_dispatch:
@@ -6,7 +6,7 @@ name: Build Miyar 1.1.7 Complete Signed APK
     branches:
       - main
     paths:
-      - 'Miyar-Update-1.1.7-Complete.zip'
+      - 'Miyar-Update-1.1.8-Complete.zip'
       - '.github/workflows/blank.yml'
 
 permissions:
@@ -29,11 +29,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Locate and validate Miyar 1.1.7 source archive
+      - name: Locate and validate Miyar 1.1.8 source archive
         shell: bash
         run: |
           set -euo pipefail
-          ARCHIVE_NAME="Miyar-Update-1.1.7-Complete.zip"
+          ARCHIVE_NAME="Miyar-Update-1.1.8-Complete.zip"
           ARCHIVE_PATH="$(find . -type f -name "$ARCHIVE_NAME" -not -path './.git/*' -print -quit)"
           if [ -z "$ARCHIVE_PATH" ] || [ ! -s "$ARCHIVE_PATH" ]; then
             echo "::error::Missing or empty source archive: $ARCHIVE_NAME"
@@ -54,16 +54,21 @@ jobs:
           test -f project/app/src/main/AndroidManifest.xml
           test -f project/gradle.properties
           grep -Fq 'applicationId = "com.miyar.app"' project/app/build.gradle.kts
-          grep -Fq 'versionCode = 38' project/app/build.gradle.kts
-          grep -Fq 'versionName = "1.1.7"' project/app/build.gradle.kts
+          grep -Fq 'versionCode = 39' project/app/build.gradle.kts
+          grep -Fq 'versionName = "1.1.8"' project/app/build.gradle.kts
           grep -Fq 'import androidx.compose.ui.draw.drawBehind' project/app/src/main/java/com/miyar/app/MainActivity.kt
-          grep -Fq 'version = 23' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
+          grep -Fq 'version = 24' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'MIGRATION_17_18' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'MIGRATION_18_19' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'MIGRATION_19_20' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'MIGRATION_20_21' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'MIGRATION_21_22' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'MIGRATION_22_23' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
+          grep -Fq 'MIGRATION_23_24' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
+          grep -Fq 'backupBeforeRoom24(context.applicationContext)' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
+          grep -Fq 'navigateMainBack' project/app/src/main/java/com/miyar/app/MainActivity.kt
+          grep -Fq 'DecimalFormat("#,##0.##"' project/app/src/main/java/com/miyar/app/FinanceScreens.kt
+          grep -Fq 'observeCommercePartyLedgerTotals' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'index_invoice_items_invoiceId_stockItemId_isVoided' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'observeRepeatedInvoiceStockLines' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'previewStockReceiptSourceCorrection' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
@@ -148,6 +153,12 @@ jobs:
           test -s project/app/src/main/java/com/miyar/app/CommerceScreens.kt
           test -s project/app/src/main/java/com/miyar/app/data/CommerceModels.kt
           test -s project/app/src/main/java/com/miyar/app/data/CommerceCalculations.kt
+          grep -Fq 'observeCommercePartyLedgerFiltered' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
+          grep -Fq 'getCommercePartyLedgerExportPage' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
+          grep -Fq 'exportCommercePartyLedgerPdf' project/app/src/main/java/com/miyar/app/MiyarTransfer.kt
+          grep -Fq 'exportCommercePartyLedgerExcel' project/app/src/main/java/com/miyar/app/MiyarTransfer.kt
+          grep -Fq 'xl/worksheets/sheet1.xml' project/app/src/main/java/com/miyar/app/MiyarTransfer.kt
+          test -s project/tools/test_party_ledger_filtered_export.py
           grep -Fq 'saveCommerceSale' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'addCommercePayment' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'commerce_payment_allocations' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
@@ -215,7 +226,7 @@ jobs:
           fi
           grep -Fq 'الديون والمستحقات' project/app/src/main/java/com/miyar/app/MainActivity.kt
           grep -Fq 'إدارة ملفات البائعين والعملاء والأرصدة المستحقة' project/app/src/main/java/com/miyar/app/HarvestScreens.kt
-          grep -Fq 'ملفات العملاء بالأجل' project/app/src/main/java/com/miyar/app/HarvestScreens.kt
+          grep -Fq 'إضافة عميل' project/app/src/main/java/com/miyar/app/HarvestScreens.kt
           grep -Fq 'PartyAmountCard' project/app/src/main/java/com/miyar/app/HarvestScreens.kt
           grep -Fq 'showOverdue' project/app/src/main/java/com/miyar/app/FinanceScreens.kt
           grep -Fq 'showHarvestOverdue' project/app/src/main/java/com/miyar/app/FinanceScreens.kt
@@ -224,7 +235,7 @@ jobs:
           test -s project/app/src/main/res/drawable-nodpi/miyar_plant_branch.png
           test -s project/app/src/main/res/drawable/miyar_splash_background.xml
           test -s project/app/src/main/res/values-v31/styles.xml
-          echo "Miyar 1.1.7 package identity, Room 22-to-23 reversible stock archive migration, Room 20-to-22 review-and-repair migrations, partial inventory valuation totals, clickable review center, inbound/outbound/remaining drilldowns, threshold settings and inventory-status source checks passed."
+          echo "Miyar 1.1.8 source identity, Room 23-to-24 party ledger migration; Room 22-to-23 reversible stock archive migration, Room 20-to-22 review-and-repair migrations, partial inventory valuation totals, clickable review center, inbound/outbound/remaining drilldowns, threshold settings and inventory-status source checks passed."
 
       - name: Validate legacy Room 16 to 19 migrations and harvest-ledger accounting
         working-directory: project
@@ -238,6 +249,8 @@ jobs:
           python3 tools/test_migration_20_21_inventory_review.py
           python3 tools/test_migration_21_22_inventory_repairs.py
           python3 tools/test_migration_22_23_inventory_archive.py
+          python3 tools/test_migration_23_24_party_ledger.py
+          python3 tools/test_party_ledger_filtered_export.py
 
       - name: Configure Gradle memory
         working-directory: project
@@ -346,7 +359,7 @@ jobs:
           test -x "$APKSIGNER"
           test -x "$AAPT"
           "$APKSIGNER" verify --verbose "$APK"
-          "$AAPT" dump badging "$APK" | grep -F "package: name='com.miyar.app' versionCode='38' versionName='1.1.7'"
+          "$AAPT" dump badging "$APK" | grep -F "package: name='com.miyar.app' versionCode='39' versionName='1.1.8'"
           KEY_CERT_SHA="$(keytool -list -v -keystore "$ANDROID_KEYSTORE_PATH" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" | awk -F': ' '/SHA256:/{print $2; exit}' | tr -d ':')"
           APK_CERT_SHA="$("$APKSIGNER" verify --print-certs "$APK" | awk -F': ' '/Signer #1 certificate SHA-256 digest:/{print $2; exit}' | tr -d ':')"
           test -n "$KEY_CERT_SHA"
@@ -358,13 +371,13 @@ jobs:
             exit 1
           fi
           mkdir -p release
-          cp "$APK" release/Miyar-1.1.7-Complete-Signed.apk
-          sha256sum release/Miyar-1.1.7-Complete-Signed.apk > release/SHA256SUMS.txt
+          cp "$APK" release/Miyar-1.1.8-Signed.apk
+          sha256sum release/Miyar-1.1.8-Signed.apk > release/SHA256SUMS.txt
 
       - name: Upload signed APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Miyar-1.1.7-Complete-Signed-APK
+          name: Miyar-1.1.8-Signed-APK
           path: project/release/*
           if-no-files-found: error
           retention-days: 30
