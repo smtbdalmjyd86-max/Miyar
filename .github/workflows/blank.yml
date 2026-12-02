@@ -1,4 +1,4 @@
-name: Build Miyar 1.1.8 Signed APK
+name: Build Miyar 1.1.8 Complete Signed APK
 
 'on':
   workflow_dispatch:
@@ -65,10 +65,25 @@ jobs:
           grep -Fq 'MIGRATION_21_22' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'MIGRATION_22_23' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'MIGRATION_23_24' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
-          grep -Fq 'backupBeforeRoom24(context.applicationContext)' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
-          grep -Fq 'navigateMainBack' project/app/src/main/java/com/miyar/app/MainActivity.kt
-          grep -Fq 'DecimalFormat("#,##0.##"' project/app/src/main/java/com/miyar/app/FinanceScreens.kt
-          grep -Fq 'observeCommercePartyLedgerTotals' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
+          grep -Fq "UPDATE OR IGNORE commerce_party_roles SET role='BUYER'" project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
+          grep -Fq 'commerce_account_entries' project/app/src/main/java/com/miyar/app/data/CommerceModels.kt
+          grep -Fq 'index_commerce_account_entries_idempotencyKey' project/app/src/main/java/com/miyar/app/data/CommerceModels.kt
+          test -s project/app/src/main/java/com/miyar/app/CommercePartyLedgerScreen.kt
+          grep -Fq 'writePartyLedgerXlsx' project/app/src/main/java/com/miyar/app/MiyarTransfer.kt
+          grep -Fq 'writePartyLedgerPdf' project/app/src/main/java/com/miyar/app/MiyarTransfer.kt
+          grep -Fq 'xl/worksheets/sheet1.xml' project/app/src/main/java/com/miyar/app/MiyarTransfer.kt
+          grep -Fq 'rightToLeft="1"' project/app/src/main/java/com/miyar/app/MiyarTransfer.kt
+          grep -Fq 'allowSupplier = party.legacySourceTable == null' project/app/src/main/java/com/miyar/app/CommercePartyLedgerScreen.kt
+          grep -Fq 'val maxSheetRows = 1_048_576 - 10 - maxOf(1, exportTotals.size)' project/app/src/main/java/com/miyar/app/CommercePartyLedgerScreen.kt
+          grep -Fq 'ensureCommerceSupplierParty(saved)' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
+          grep -Fq 'renameSupplierOnInvoices(previousName, clean)' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
+          grep -Fq 'SUPPLIER_PROFILE_SYNC' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
+          grep -Fq 'getCommercePartyOutstandingSalesPage' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
+          grep -Fq 'allocateCommercePartyPaymentSuggested' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
+          grep -Fq 'CommercePaymentAllocationSuggestion' project/app/src/main/java/com/miyar/app/data/CommerceModels.kt
+          grep -Fq 'اقتراح التوزيع للأقدم أولاً' project/app/src/main/java/com/miyar/app/CommercePartyLedgerScreen.kt
+          grep -Fq 'اعتماد الاقتراح' project/app/src/main/java/com/miyar/app/CommercePartyLedgerScreen.kt
+          grep -Fq 'initialPage = "parties"' project/app/src/main/java/com/miyar/app/MainActivity.kt
           grep -Fq 'index_invoice_items_invoiceId_stockItemId_isVoided' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'observeRepeatedInvoiceStockLines' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'previewStockReceiptSourceCorrection' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
@@ -153,12 +168,6 @@ jobs:
           test -s project/app/src/main/java/com/miyar/app/CommerceScreens.kt
           test -s project/app/src/main/java/com/miyar/app/data/CommerceModels.kt
           test -s project/app/src/main/java/com/miyar/app/data/CommerceCalculations.kt
-          grep -Fq 'observeCommercePartyLedgerFiltered' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
-          grep -Fq 'getCommercePartyLedgerExportPage' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
-          grep -Fq 'exportCommercePartyLedgerPdf' project/app/src/main/java/com/miyar/app/MiyarTransfer.kt
-          grep -Fq 'exportCommercePartyLedgerExcel' project/app/src/main/java/com/miyar/app/MiyarTransfer.kt
-          grep -Fq 'xl/worksheets/sheet1.xml' project/app/src/main/java/com/miyar/app/MiyarTransfer.kt
-          test -s project/tools/test_party_ledger_filtered_export.py
           grep -Fq 'saveCommerceSale' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'addCommercePayment' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'commerce_payment_allocations' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
@@ -225,8 +234,10 @@ jobs:
             exit 1
           fi
           grep -Fq 'الديون والمستحقات' project/app/src/main/java/com/miyar/app/MainActivity.kt
-          grep -Fq 'إدارة ملفات البائعين والعملاء والأرصدة المستحقة' project/app/src/main/java/com/miyar/app/HarvestScreens.kt
-          grep -Fq 'إضافة عميل' project/app/src/main/java/com/miyar/app/HarvestScreens.kt
+          grep -Fq 'دفتر حسابات الأطراف الموحد' project/app/src/main/java/com/miyar/app/CommercePartyLedgerScreen.kt
+          grep -Fq '"salesList" to "بيع لمشترين"' project/app/src/main/java/com/miyar/app/HarvestScreens.kt
+          if grep -Fq 'HarvestChoice("🧑‍💼", "ملفات البائعين"' project/app/src/main/java/com/miyar/app/HarvestScreens.kt; then echo 'Legacy party folder shortcut remains in harvest screen.'; exit 1; fi
+          grep -Fq 'ملفات العملاء بالأجل' project/app/src/main/java/com/miyar/app/HarvestScreens.kt
           grep -Fq 'PartyAmountCard' project/app/src/main/java/com/miyar/app/HarvestScreens.kt
           grep -Fq 'showOverdue' project/app/src/main/java/com/miyar/app/FinanceScreens.kt
           grep -Fq 'showHarvestOverdue' project/app/src/main/java/com/miyar/app/FinanceScreens.kt
@@ -235,7 +246,7 @@ jobs:
           test -s project/app/src/main/res/drawable-nodpi/miyar_plant_branch.png
           test -s project/app/src/main/res/drawable/miyar_splash_background.xml
           test -s project/app/src/main/res/values-v31/styles.xml
-          echo "Miyar 1.1.8 source identity, Room 23-to-24 party ledger migration; Room 22-to-23 reversible stock archive migration, Room 20-to-22 review-and-repair migrations, partial inventory valuation totals, clickable review center, inbound/outbound/remaining drilldowns, threshold settings and inventory-status source checks passed."
+          echo "Miyar 1.1.8 package identity, Room 23-to-24 unified party ledger migration and Room 22-to-23 reversible stock archive migration, Room 20-to-22 review-and-repair migrations, partial inventory valuation totals, clickable review center, inbound/outbound/remaining drilldowns, threshold settings and inventory-status source checks passed."
 
       - name: Validate legacy Room 16 to 19 migrations and harvest-ledger accounting
         working-directory: project
@@ -249,8 +260,7 @@ jobs:
           python3 tools/test_migration_20_21_inventory_review.py
           python3 tools/test_migration_21_22_inventory_repairs.py
           python3 tools/test_migration_22_23_inventory_archive.py
-          python3 tools/test_migration_23_24_party_ledger.py
-          python3 tools/test_party_ledger_filtered_export.py
+          python3 tools/test_commerce_party_ledger_23_24.py
 
       - name: Configure Gradle memory
         working-directory: project
@@ -371,13 +381,13 @@ jobs:
             exit 1
           fi
           mkdir -p release
-          cp "$APK" release/Miyar-1.1.8-Signed.apk
-          sha256sum release/Miyar-1.1.8-Signed.apk > release/SHA256SUMS.txt
+          cp "$APK" release/Miyar-1.1.8-Complete-Signed.apk
+          sha256sum release/Miyar-1.1.8-Complete-Signed.apk > release/SHA256SUMS.txt
 
       - name: Upload signed APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Miyar-1.1.8-Signed-APK
+          name: Miyar-1.1.8-Complete-Signed-APK
           path: project/release/*
           if-no-files-found: error
           retention-days: 30
