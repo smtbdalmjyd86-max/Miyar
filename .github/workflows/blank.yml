@@ -1,4 +1,4 @@
-name: Build Miyar 1.1.9 Complete Signed APK
+name: Build Miyar 1.1.10 Complete Signed APK
 
 'on':
   workflow_dispatch:
@@ -6,7 +6,7 @@ name: Build Miyar 1.1.9 Complete Signed APK
     branches:
       - main
     paths:
-      - 'Miyar-Update-1.1.9-Complete.zip'
+      - 'Miyar-Update-1.1.10-Complete.zip'
       - '.github/workflows/blank.yml'
 
 permissions:
@@ -29,11 +29,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Locate and validate Miyar 1.1.9 source archive
+      - name: Locate and validate Miyar 1.1.10 source archive
         shell: bash
         run: |
           set -euo pipefail
-          ARCHIVE_NAME="Miyar-Update-1.1.9-Complete.zip"
+          ARCHIVE_NAME="Miyar-Update-1.1.10-Complete.zip"
           ARCHIVE_PATH="$(find . -type f -name "$ARCHIVE_NAME" -not -path './.git/*' -print -quit)"
           if [ -z "$ARCHIVE_PATH" ] || [ ! -s "$ARCHIVE_PATH" ]; then
             echo "::error::Missing or empty source archive: $ARCHIVE_NAME"
@@ -54,8 +54,8 @@ jobs:
           test -f project/app/src/main/AndroidManifest.xml
           test -f project/gradle.properties
           grep -Fq 'applicationId = "com.miyar.app"' project/app/build.gradle.kts
-          grep -Fq 'versionCode = 40' project/app/build.gradle.kts
-          grep -Fq 'versionName = "1.1.9"' project/app/build.gradle.kts
+          grep -Fq 'versionCode = 41' project/app/build.gradle.kts
+          grep -Fq 'versionName = "1.1.10"' project/app/build.gradle.kts
           grep -Fq 'import androidx.compose.ui.draw.drawBehind' project/app/src/main/java/com/miyar/app/MainActivity.kt
           grep -Fq 'version = 24' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'MIGRATION_17_18' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
@@ -73,7 +73,7 @@ jobs:
           grep -Fq 'writePartyLedgerPdf' project/app/src/main/java/com/miyar/app/MiyarTransfer.kt
           grep -Fq 'xl/worksheets/sheet1.xml' project/app/src/main/java/com/miyar/app/MiyarTransfer.kt
           grep -Fq 'rightToLeft="1"' project/app/src/main/java/com/miyar/app/MiyarTransfer.kt
-          grep -Fq 'observeCommerceRolePartySearch(role, search.trim(), 60, offset)' project/app/src/main/java/com/miyar/app/CommercePartyLedgerScreen.kt
+          grep -Fq 'observeCommerceRolePartySearch(role, search.trim(), 200, offset)' project/app/src/main/java/com/miyar/app/CommercePartyLedgerScreen.kt
           grep -Fq 'CommerceNewIndependentPartyDialog' project/app/src/main/java/com/miyar/app/CommercePartyLedgerScreen.kt
           if grep -Fq 'CommerceAddPartyRoleDialog' project/app/src/main/java/com/miyar/app/CommercePartyLedgerScreen.kt; then echo 'Unrestricted role-add dialog remains.'; exit 1; fi
           grep -Fq 'identity=INDEPENDENT' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
@@ -86,7 +86,7 @@ jobs:
           grep -Fq 'CommercePaymentAllocationSuggestion' project/app/src/main/java/com/miyar/app/data/CommerceModels.kt
           grep -Fq 'اقتراح التوزيع للأقدم أولاً' project/app/src/main/java/com/miyar/app/CommercePartyLedgerScreen.kt
           grep -Fq 'اعتماد الاقتراح' project/app/src/main/java/com/miyar/app/CommercePartyLedgerScreen.kt
-          grep -Fq 'initialPage = "partyTypes"' project/app/src/main/java/com/miyar/app/MainActivity.kt
+          grep -Fq 'initialPage = "home"' project/app/src/main/java/com/miyar/app/MainActivity.kt
           grep -Fq 'index_invoice_items_invoiceId_stockItemId_isVoided' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'observeRepeatedInvoiceStockLines' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'previewStockReceiptSourceCorrection' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
@@ -238,6 +238,15 @@ jobs:
           fi
           grep -Fq 'الديون والمستحقات' project/app/src/main/java/com/miyar/app/MainActivity.kt
           grep -Fq 'كشف حساب هذا الملف' project/app/src/main/java/com/miyar/app/CommercePartyLedgerScreen.kt
+          grep -Fq 'ملفات صفر الرصيد' project/app/src/main/java/com/miyar/app/CommercePartyLedgerScreen.kt
+          grep -Fq 'rememberDatePickerState' project/app/src/main/java/com/miyar/app/CommercePartyLedgerScreen.kt
+          grep -Fq 'productDetails' project/app/src/main/java/com/miyar/app/data/CommerceModels.kt
+          grep -Fq "legacySourceTable='distributor_transactions' AND EXISTS" project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
+          grep -Fq 'sourceLineId' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
+          grep -Fq 'financialSummary' project/app/src/main/java/com/miyar/app/HarvestScreens.kt
+          grep -Fq 'Locale.GERMANY' project/app/src/main/java/com/miyar/app/FinanceScreens.kt
+          grep -Fq 'تفاصيل الأصناف والكميات' project/app/src/main/java/com/miyar/app/MiyarTransfer.kt
+          test -s project/tools/test_miyar_110_recovery.py
           grep -Fq '"salesList" to "بيع لمشترين"' project/app/src/main/java/com/miyar/app/HarvestScreens.kt
           if grep -Fq 'HarvestChoice("🧑‍💼", "ملفات البائعين"' project/app/src/main/java/com/miyar/app/HarvestScreens.kt; then echo 'Legacy party folder shortcut remains in harvest screen.'; exit 1; fi
           grep -Fq 'ملفات العملاء بالأجل' project/app/src/main/java/com/miyar/app/HarvestScreens.kt
@@ -249,7 +258,7 @@ jobs:
           test -s project/app/src/main/res/drawable-nodpi/miyar_plant_branch.png
           test -s project/app/src/main/res/drawable/miyar_splash_background.xml
           test -s project/app/src/main/res/values-v31/styles.xml
-          echo "Miyar 1.1.9 package identity, Room 23-to-24 legacy migration and independent customer/seller directories and Room 22-to-23 reversible stock archive migration, Room 20-to-22 review-and-repair migrations, partial inventory valuation totals, clickable review center, inbound/outbound/remaining drilldowns, threshold settings and inventory-status source checks passed."
+          echo "Miyar 1.1.10 source and package identity, Room 23-to-24 legacy migration and customer/seller recovery and Room 22-to-23 reversible stock archive migration, Room 20-to-22 review-and-repair migrations, partial inventory valuation totals, clickable review center, inbound/outbound/remaining drilldowns, threshold settings and inventory-status source checks passed."
 
       - name: Validate legacy Room 16 to 19 migrations and harvest-ledger accounting
         working-directory: project
@@ -264,6 +273,7 @@ jobs:
           python3 tools/test_migration_21_22_inventory_repairs.py
           python3 tools/test_migration_22_23_inventory_archive.py
           python3 tools/test_commerce_party_ledger_23_24.py
+          python3 tools/test_miyar_110_recovery.py
           python3 tools/test_miyar_119_data_protection.py
 
       - name: Configure Gradle memory
@@ -373,7 +383,7 @@ jobs:
           test -x "$APKSIGNER"
           test -x "$AAPT"
           "$APKSIGNER" verify --verbose "$APK"
-          "$AAPT" dump badging "$APK" | grep -F "package: name='com.miyar.app' versionCode='40' versionName='1.1.9'"
+          "$AAPT" dump badging "$APK" | grep -F "package: name='com.miyar.app' versionCode='41' versionName='1.1.10'"
           KEY_CERT_SHA="$(keytool -list -v -keystore "$ANDROID_KEYSTORE_PATH" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" | awk -F': ' '/SHA256:/{print $2; exit}' | tr -d ':')"
           APK_CERT_SHA="$("$APKSIGNER" verify --print-certs "$APK" | awk -F': ' '/Signer #1 certificate SHA-256 digest:/{print $2; exit}' | tr -d ':')"
           test -n "$KEY_CERT_SHA"
@@ -385,13 +395,13 @@ jobs:
             exit 1
           fi
           mkdir -p release
-          cp "$APK" release/Miyar-1.1.9-Complete-Signed.apk
-          sha256sum release/Miyar-1.1.9-Complete-Signed.apk > release/SHA256SUMS.txt
+          cp "$APK" release/Miyar-1.1.10-Complete-Signed.apk
+          sha256sum release/Miyar-1.1.10-Complete-Signed.apk > release/SHA256SUMS.txt
 
       - name: Upload signed APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Miyar-1.1.9-Complete-Signed-APK
+          name: Miyar-1.1.10-Complete-Signed-APK
           path: project/release/*
           if-no-files-found: error
           retention-days: 30
