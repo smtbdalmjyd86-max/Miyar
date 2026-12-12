@@ -1,4 +1,4 @@
-name: Build Miyar 1.1.12 Complete Signed APK
+name: Build Miyar 1.1.13 Complete Signed APK
 
 'on':
   workflow_dispatch:
@@ -6,7 +6,7 @@ name: Build Miyar 1.1.12 Complete Signed APK
     branches:
       - main
     paths:
-      - 'Miyar-Update-1.1.12-Complete.zip'
+      - 'Miyar-Update-1.1.13-Complete.zip'
       - '.github/workflows/blank.yml'
 
 permissions:
@@ -29,11 +29,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Locate and validate Miyar 1.1.12 source archive
+      - name: Locate and validate Miyar 1.1.13 source archive
         shell: bash
         run: |
           set -euo pipefail
-          ARCHIVE_NAME="Miyar-Update-1.1.12-Complete.zip"
+          ARCHIVE_NAME="Miyar-Update-1.1.13-Complete.zip"
           ARCHIVE_PATH="$(find . -type f -name "$ARCHIVE_NAME" -not -path './.git/*' -print -quit)"
           if [ -z "$ARCHIVE_PATH" ] || [ ! -s "$ARCHIVE_PATH" ]; then
             echo "::error::Missing or empty source archive: $ARCHIVE_NAME"
@@ -54,8 +54,8 @@ jobs:
           test -f project/app/src/main/AndroidManifest.xml
           test -f project/gradle.properties
           grep -Fq 'applicationId = "com.miyar.app"' project/app/build.gradle.kts
-          grep -Fq 'versionCode = 44' project/app/build.gradle.kts
-          grep -Fq 'versionName = "1.1.12"' project/app/build.gradle.kts
+          grep -Fq 'versionCode = 45' project/app/build.gradle.kts
+          grep -Fq 'versionName = "1.1.13"' project/app/build.gradle.kts
           grep -Fq 'import androidx.compose.ui.draw.drawBehind' project/app/src/main/java/com/miyar/app/MainActivity.kt
           grep -Fq 'version = 26' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'MIGRATION_17_18' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
@@ -138,6 +138,11 @@ jobs:
           grep -Fq 'valuationReviewReason' project/app/src/main/java/com/miyar/app/data/FinanceModels.kt
           grep -Fq 'unresolvedRemainingValueMicros' project/app/src/main/java/com/miyar/app/data/FinanceModels.kt
           grep -Fq 'getStockInboundHistoryPage' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
+          grep -Fq 'p.name AS plantationName' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
+          grep -Fq 'المادة الفعالة:' project/app/src/main/java/com/miyar/app/FinanceScreens.kt
+          grep -Fq 'إضافة عملية جديدة' project/app/src/main/java/com/miyar/app/CommercePartyLedgerScreen.kt
+          grep -Fq 'كشف حساب مختصر' project/app/src/main/java/com/miyar/app/CommercePartyLedgerScreen.kt
+          grep -Fq 'getLatestAuditUpdateAtMillis' project/app/src/main/java/com/miyar/app/data/MiyarDatabase.kt
           grep -Fq 'منخفض المخزون' project/app/src/main/java/com/miyar/app/FinanceScreens.kt
           grep -Fq 'أصناف نفدت كمياتها' project/app/src/main/java/com/miyar/app/FinanceScreens.kt
           grep -Fq 'InventoryThresholdEditorContent' project/app/src/main/java/com/miyar/app/FinanceScreens.kt
@@ -266,7 +271,7 @@ jobs:
           test -s project/app/src/main/res/drawable-nodpi/miyar_plant_branch.png
           test -s project/app/src/main/res/drawable/miyar_splash_background.xml
           test -s project/app/src/main/res/values-v31/styles.xml
-          echo "Miyar 1.1.12 source and package identity, Room 23-to-24 and protected Room 24-to-25 harvest-payment backfill migrations and customer/seller recovery and Room 22-to-23 reversible stock archive migration, Room 20-to-22 review-and-repair migrations, partial inventory valuation totals, clickable review center, inbound/outbound/remaining drilldowns, threshold settings and inventory-status source checks passed."
+          echo "Miyar 1.1.13 source and package identity, Room 23-to-24 and protected Room 24-to-25 harvest-payment backfill migrations and customer/seller recovery and Room 22-to-23 reversible stock archive migration, Room 20-to-22 review-and-repair migrations, partial inventory valuation totals, clickable review center, inbound/outbound/remaining drilldowns, threshold settings and inventory-status source checks passed."
 
       - name: Validate legacy Room 16 to 19 migrations and harvest-ledger accounting
         working-directory: project
@@ -284,6 +289,7 @@ jobs:
           python3 tools/test_miyar_110_recovery.py
           python3 tools/test_miyar_24_25_payment_backfill.py
           python3 tools/test_miyar_1112_regression.py
+          python3 tools/test_miyar_1113_regression.py
           python3 tools/test_miyar_110_data_protection.py
 
       - name: Configure Gradle memory
@@ -393,7 +399,7 @@ jobs:
           test -x "$APKSIGNER"
           test -x "$AAPT"
           "$APKSIGNER" verify --verbose "$APK"
-          "$AAPT" dump badging "$APK" | grep -F "package: name='com.miyar.app' versionCode='44' versionName='1.1.12'"
+          "$AAPT" dump badging "$APK" | grep -F "package: name='com.miyar.app' versionCode='45' versionName='1.1.13'"
           KEY_CERT_SHA="$(keytool -list -v -keystore "$ANDROID_KEYSTORE_PATH" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" | awk -F': ' '/SHA256:/{print $2; exit}' | tr -d ':')"
           APK_CERT_SHA="$("$APKSIGNER" verify --print-certs "$APK" | awk -F': ' '/Signer #1 certificate SHA-256 digest:/{print $2; exit}' | tr -d ':')"
           test -n "$KEY_CERT_SHA"
@@ -405,13 +411,13 @@ jobs:
             exit 1
           fi
           mkdir -p release
-          cp "$APK" release/Miyar-1.1.12-Complete-Signed.apk
-          sha256sum release/Miyar-1.1.12-Complete-Signed.apk > release/SHA256SUMS.txt
+          cp "$APK" release/Miyar-1.1.13-Complete-Signed.apk
+          sha256sum release/Miyar-1.1.13-Complete-Signed.apk > release/SHA256SUMS.txt
 
       - name: Upload signed APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Miyar-1.1.12-Complete-Signed-APK
+          name: Miyar-1.1.13-Complete-Signed-APK
           path: project/release/*
           if-no-files-found: error
           retention-days: 30
